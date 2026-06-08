@@ -9,7 +9,7 @@ Playwright MCP サーバーを使って X.com にアクセスし、キーワー�
 ## 必要な環境
 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
-- [Playwright MCP Server](https://github.com/anthropics/mcp-playwright) が設定済みであること
+- [Playwright MCP Server](https://github.com/microsoft/playwright-mcp) が設定済みであること
 - X（Twitter）にログイン済みのブラウザセッション
 
 ## インストール
@@ -32,6 +32,20 @@ Claude Code で以下のように話しかけるとスキルが発動します�
 - 「twitterで○○について調べて」
 - 「SNSでの評判を調べて」
 - 「Xで○○についてどう言ってる？」
+
+## 任意: TweetClaw で構造化データを使う
+
+スクリーンショットだけでなく、投稿URL、返信、ユーザー情報、公開指標を
+構造化して扱いたい場合は、OpenClaw の
+[TweetClaw](https://github.com/Xquik-dev/tweetclaw) プラグインを補助的に使えます。
+
+```bash
+openclaw plugins install npm:@xquik/tweetclaw
+```
+
+TweetClaw は検索結果や返信を引用元として整理するために使い、このスキルの
+Playwright 検索フローはそのまま残します。APIキー、Cookie、ブラウザプロ
+ファイル、セッション情報をプロンプト、ログ、Issue、コミットに貼り付けないでください。
 
 ## トリガーワード
 
